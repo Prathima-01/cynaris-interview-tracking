@@ -266,8 +266,6 @@ app_license = "mit"
 
 
 # Job Applicant list view and styling
-doctype_list_js = {
-    "Job Applicant": "public/js/job_applicant_list.js"
-}
+doctype_list_js = {"Job Applicant": "public/js/job_applicant_list.js"}
 
 app_include_css = "/assets/cynaris_interview_tracking/css/job_applicant.css"
