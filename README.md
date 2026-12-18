@@ -39,3 +39,40 @@ This app can use GitHub Actions for CI. The following workflows are configured:
 ### License
 
 mit
+
+## Cynaris Interview Tracking
+
+An Interview Status Tracking module built using the Frappe Framework for Cynaris Solutions.
+
+### Features
+
+- Custom interview pipeline stages for Job Applicants.
+- API to update and validate applicant pipeline stages.
+- Colored pipeline status badges in the Job Applicant list.
+- Dashboard showing today's applicants grouped by pipeline stage.
+
+### Pipeline Stages
+
+- Screening
+- Technical Round 1
+- Technical Round 2
+- HR Round
+- Offered
+- Rejected
+
+### API Endpoints
+
+**Update Pipeline Stage**
+
+POST `/api/method/cynaris_interview_tracking.cynaris_interview_tracking.api.update_pipeline_stage`
+
+Parameters: `applicant_id`, `stage`.
+
+**Today's Pipeline Summary**
+
+GET `/api/method/cynaris_interview_tracking.cynaris_interview_tracking.api.get_today_pipeline_summary`
+
+### Dashboard
+
+Visit `/interview_pipeline` on your Frappe site.
+

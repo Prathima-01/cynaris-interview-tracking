@@ -1,0 +1,47 @@
+{% extends "templates/web.html" %}
+
+{% block page_content %}
+<div class="container">
+    <h2>Interview Pipeline Dashboard</h2>
+    <p>Today's applicants grouped by pipeline stage.</p>
+
+    <div id="pipeline-summary" class="row">
+        <p>Loading pipeline data...</p>
+    </div>
+</div>
+
+<script>
+frappe.ready(function () {
+    fetch('/api/method/cynaris_interview_tracking.cynaris_interview_tracking.api.get_today_pipeline_summary')
+        .then(response => response.json())
+        .then(data => {
+            const results = data.message || [];
+            const container = document.getElementById('pipeline-summary');
+
+            container.innerHTML = '';
+
+            if (!results.length) {
+                container.innerHTML = '<p>No applicants found today.</p>';
+                return;
+            }
+
+            results.forEach(item => {
+                container.innerHTML += `
+                    <div class="col-md-4 mb-3">
+                        <div class="card p-3">
+                            <h4>${item.stage}</h4>
+                            <h2>${item.total}</h2>
+                            <p>Applicants</p>
+                        </div>
+                    </div>
+                `;
+            });
+        })
+        .catch(error => {
+            document.getElementById('pipeline-summary').innerHTML =
+                '<p>Unable to load pipeline data.</p>';
+            console.error(error);
+        });
+});
+</script>
+{% endblock %}
