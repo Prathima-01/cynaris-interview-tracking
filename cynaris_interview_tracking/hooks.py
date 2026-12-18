@@ -264,3 +264,10 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+
+# Job Applicant list view and styling
+doctype_list_js = {
+    "Job Applicant": "public/js/job_applicant_list.js"
+}
+
+app_include_css = "/assets/cynaris_interview_tracking/css/job_applicant.css"
