@@ -1,4 +1,5 @@
 import frappe
+from frappe import _
 from frappe.utils import add_days, getdate, nowdate
 
 VALID_PIPELINE_STAGES = [
@@ -12,11 +13,11 @@ VALID_PIPELINE_STAGES = [
 
 
 @frappe.whitelist()
-def update_pipeline_stage(applicant_id, stage):
+def update_pipeline_stage(applicant_id: str, stage: str):
 	"""Update the pipeline stage of a Job Applicant."""
 
 	if stage not in VALID_PIPELINE_STAGES:
-		frappe.throw("Invalid pipeline stage. Please select a valid stage.")
+		frappe.throw(_("Invalid pipeline stage. Please select a valid stage."))
 
 	applicant = frappe.get_doc("Job Applicant", applicant_id)
 	applicant.check_permission("write")
