@@ -25,17 +25,23 @@ class TestInterviewPipelineAPI(FrappeTestCase):
 				"Invalid Stage",
 			)
 
-	@patch("cynaris_interview_tracking.cynaris_interview_tracking.api.frappe.db.sql")
-	def test_today_pipeline_summary_returns_list(self, mock_sql):
-		mock_sql.return_value = [
-			{"stage": "Screening", "total": 2},
-			{"stage": "HR Round", "total": 1},
-		]
+	def test_today_pipeline_summary_returns_list(self):
+		with (
+			patch(
+				"cynaris_interview_tracking.cynaris_interview_tracking.api.nowdate",
+				return_value="2026-12-21",
+			),
+			patch("cynaris_interview_tracking.cynaris_interview_tracking.api.frappe.db.sql") as mock_sql,
+		):
+			mock_sql.return_value = [
+				{"stage": "Screening", "total": 2},
+				{"stage": "HR Round", "total": 1},
+			]
 
-		result = get_today_pipeline_summary()
+			result = get_today_pipeline_summary()
 
-		self.assertIsInstance(result, list)
-		self.assertEqual(len(result), 2)
-		self.assertEqual(result[0]["stage"], "Screening")
-		self.assertEqual(result[0]["total"], 2)
-		mock_sql.assert_called_once()
+			self.assertIsInstance(result, list)
+			self.assertEqual(len(result), 2)
+			self.assertEqual(result[0]["stage"], "Screening")
+			self.assertEqual(result[0]["total"], 2)
+			mock_sql.assert_called_once()
