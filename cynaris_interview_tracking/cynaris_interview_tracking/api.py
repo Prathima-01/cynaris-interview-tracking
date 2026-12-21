@@ -39,6 +39,11 @@ def update_pipeline_stage(applicant_id: str, stage: str):
     interview.pipeline_stage = stage
     interview.save()
 
+    applicant = frappe.get_doc("Job Applicant", applicant_id)
+    applicant.check_permission("write")
+    applicant.custom_pipeline_stage = stage
+    applicant.save()
+
     return {
         "message": "Pipeline stage updated successfully",
         "applicant_id": applicant_id,
