@@ -1,3 +1,5 @@
+from unittest.mock import patch
+
 import frappe
 from frappe.tests.utils import FrappeTestCase
 
@@ -10,10 +12,7 @@ from cynaris_interview_tracking.cynaris_interview_tracking.api import (
 
 class TestInterviewPipelineAPI(FrappeTestCase):
 	def test_valid_pipeline_stages(self):
-		self.assertEqual(
-			len(VALID_PIPELINE_STAGES),
-			6,
-		)
+		self.assertEqual(len(VALID_PIPELINE_STAGES), 6)
 		self.assertIn("Screening", VALID_PIPELINE_STAGES)
 		self.assertIn("HR Round", VALID_PIPELINE_STAGES)
 		self.assertIn("Offered", VALID_PIPELINE_STAGES)
@@ -26,11 +25,17 @@ class TestInterviewPipelineAPI(FrappeTestCase):
 				"Invalid Stage",
 			)
 
-	def test_today_pipeline_summary_returns_list(self):
+	@patch("cynaris_interview_tracking.cynaris_interview_tracking.api.frappe.db.sql")
+	def test_today_pipeline_summary_returns_list(self, mock_sql):
+		mock_sql.return_value = [
+			{"stage": "Screening", "total": 2},
+			{"stage": "HR Round", "total": 1},
+		]
+
 		result = get_today_pipeline_summary()
 
 		self.assertIsInstance(result, list)
-
-		for item in result:
-			self.assertIn("stage", item)
-			self.assertIn("total", item)
+		self.assertEqual(len(result), 2)
+		self.assertEqual(result[0]["stage"], "Screening")
+		self.assertEqual(result[0]["total"], 2)
+		mock_sql.assert_called_once()
